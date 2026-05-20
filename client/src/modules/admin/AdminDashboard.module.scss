@@ -1,0 +1,203 @@
+@use '../../shared/styles/mixins' as *;
+
+.page {
+  @include responsive-padding;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary, #111);
+}
+
+.loading, .error {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-muted, #666);
+}
+.error { color: #dc2626; }
+
+/* ── Stats row ─────────────────────────────────────────────────────────── */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.statCard {
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  padding: clamp(0.875rem, 2vw, 1.25rem) clamp(1rem, 2.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-left: 4px solid #6366f1;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  &:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+}
+.statCard.accentRed    { border-left-color: #dc2626; }
+.statCard.accentGreen  { border-left-color: #16a34a; }
+.statCard.accentYellow { border-left-color: #d97706; }
+
+.statValue {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-primary, #111);
+}
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.statSub { font-size: 0.72rem; color: var(--text-muted, #9ca3af); }
+
+/* ── Charts row ────────────────────────────────────────────────────────── */
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include tablet { grid-template-columns: 1fr; }
+}
+
+.chartPanel {
+  @include card;
+}
+
+/* ── Two-panel grid ────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+
+  @include desktop { grid-template-columns: 1fr; }
+}
+
+.panel {
+  @include card;
+}
+
+.panelHeader {
+  @include flex-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.live {
+  font-size: 0.75rem;
+  color: #16a34a;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Table ─────────────────────────────────────────────────────────────── */
+.tableWrap {
+  @include table-scroll;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+
+  th {
+    padding: 0.6rem 1rem;
+    text-align: left;
+    background: #f9fafb;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    color: #374151;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f9fafb; }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.mono { font-family: monospace; font-size: 0.78rem; }
+.empty { text-align: center; color: #9ca3af; padding: 1.5rem; }
+
+/* ── Sessions panel ────────────────────────────────────────────────────── */
+.sessionList {
+  padding: 0.5rem 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.sessionRow {
+  @include flex-between;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #f3f4f6;
+  gap: 0.5rem;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: #f9fafb; }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+.sessionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sessionName { font-weight: 600; font-size: 0.875rem; color: #111; }
+.sessionMeta { font-size: 0.75rem; color: #9ca3af; }
+
+.logoutBtn {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  background: #fff;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover { background: #fee2e2; }
+}

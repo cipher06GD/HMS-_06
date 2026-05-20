@@ -1,0 +1,252 @@
+@use '../../shared/styles/mixins' as *;
+
+.container {
+  @include responsive-padding;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.header {
+  @include flex-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  h1 {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+  }
+}
+
+/* ── Toolbar ───────────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem; // 16px — prevents iOS zoom
+  color: #111827;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-color: #1a56db;
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+  }
+}
+
+.filterSelect {
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #374151;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+
+  &:focus { border-color: #1a56db; }
+}
+
+.addButton {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 10px 18px;
+  background: #1a56db;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover { background: #1648c0; }
+}
+
+/* ── Desktop table ─────────────────────────────────────────────────────── */
+.tableWrap {
+  @include table-scroll;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  @include tablet { display: none; } // hidden on mobile
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.thead {
+  background: #f9fafb;
+
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+  }
+}
+
+.tbody {
+  tr {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.1s;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: #f9fafb; cursor: pointer; }
+  }
+
+  td {
+    padding: 14px 16px;
+    font-size: 0.875rem;
+    color: #374151;
+    vertical-align: middle;
+  }
+}
+
+/* ── Mobile card list ──────────────────────────────────────────────────── */
+.mobileList {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @include tablet { display: flex; }
+}
+
+.patientCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: pointer;
+  @include tap-feedback;
+
+  &:active { background: #f9fafb; }
+}
+
+.patientCardTop {
+  @include flex-between;
+  gap: 0.5rem;
+}
+
+.patientCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.patientCardActions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Shared cell styles ────────────────────────────────────────────────── */
+.patientName {
+  font-weight: 500;
+  color: #111827;
+}
+
+.mrn {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badgeInpatient  { background: #dcfce7; color: #15803d; }
+.badgeOutpatient { background: #dbeafe; color: #1d4ed8; }
+
+/* ── Action buttons ────────────────────────────────────────────────────── */
+.actionBtn {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+
+  &:hover { background: #f3f4f6; border-color: #9ca3af; }
+}
+
+/* ── Pagination ────────────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  font-size: 0.875rem;
+
+  &:hover:not(:disabled) { background: #f3f4f6; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+/* ── States ────────────────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: 60px 24px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.loadingRow td {
+  text-align: center;
+  padding: 40px;
+  color: #9ca3af;
+}

@@ -1,0 +1,503 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ── Inter font ───────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── CSS custom properties (light theme) ─────────────────────────────── */
+:root {
+  --bg-page    : #f8fafc;
+  --bg-card    : #ffffff;
+  --bg-subtle  : #f3f4f6;
+  --border     : #e5e7eb;
+  --text-primary  : #111827;
+  --text-secondary: #374151;
+  --text-muted    : #6b7280;
+  --skeleton-base : #e5e7eb;
+  --skeleton-shine: #f3f4f6;
+  --accent-blue   : #1d4ed8;
+  --accent-teal   : #00a896;
+  --accent-user   : #1d4ed8; /* user-customisable accent */
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Border radius scale */
+  --radius-sm : 6px;
+  --radius-md : 10px;
+  --radius-lg : 16px;
+  --radius-xl : 24px;
+  --radius-full: 9999px;
+
+  /* Shadow system */
+  --shadow-sm : 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md : 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg : 0 10px 30px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+
+  /* Typography scale */
+  --text-xs  : 0.6875rem;
+  --text-sm  : 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg  : 1.0625rem;
+  --text-xl  : 1.25rem;
+  --text-2xl : 1.5rem;
+  --text-3xl : 1.875rem;
+
+  /* Transition */
+  --transition-fast  : 0.12s ease;
+  --transition-base  : 0.2s ease;
+  --transition-slow  : 0.35s ease;
+
+  /* Theme transition (applied during switch) */
+  --theme-transition : background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Dark theme ───────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg-page    : #0f172a;
+  --bg-card    : #1e293b;
+  --bg-subtle  : #162032;
+  --border     : #334155;
+  --text-primary  : #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted    : #64748b;
+  --skeleton-base : #1e293b;
+  --skeleton-shine: #334155;
+  --accent-blue   : #60a5fa;
+  --accent-teal   : #2dd4bf;
+  --shadow-sm : 0 1px 3px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.20);
+  --shadow-md : 0 4px 12px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.20);
+  --shadow-lg : 0 10px 30px rgba(0,0,0,0.40), 0 4px 8px rgba(0,0,0,0.25);
+}
+
+/* ── High-contrast theme ──────────────────────────────────────────────── */
+[data-theme="high-contrast"] {
+  --bg-page    : #000000;
+  --bg-card    : #0a0a0a;
+  --bg-subtle  : #111111;
+  --border     : #ffffff;
+  --text-primary  : #ffffff;
+  --text-secondary: #f0f0f0;
+  --text-muted    : #cccccc;
+  --skeleton-base : #222222;
+  --skeleton-shine: #333333;
+  --accent-blue   : #4fc3f7;
+  --accent-teal   : #80cbc4;
+  --shadow-sm : 0 0 0 1px #ffffff;
+  --shadow-md : 0 0 0 2px #ffffff;
+  --shadow-lg : 0 0 0 3px #ffffff;
+}
+
+[data-theme="high-contrast"] body,
+[data-theme="high-contrast"] #root {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+[data-theme="high-contrast"] [class*="card"],
+[data-theme="high-contrast"] [class*="Card"],
+[data-theme="high-contrast"] [class*="panel"],
+[data-theme="high-contrast"] [class*="statCard"] {
+  background-color: #0a0a0a !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+[data-theme="high-contrast"] input,
+[data-theme="high-contrast"] select,
+[data-theme="high-contrast"] textarea {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+[data-theme="high-contrast"] button:not(:disabled) {
+  border: 2px solid #fff !important;
+}
+
+[data-theme="high-contrast"] :focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 3px !important;
+}
+
+/* ── Smooth theme transition ──────────────────────────────────────────── */
+body.theme-transitioning,
+body.theme-transitioning * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Dark: page & layout backgrounds */
+[data-theme="dark"] body,
+[data-theme="dark"] #root,
+[data-theme="dark"] [class*="layout"],
+[data-theme="dark"] [class*="main"],
+[data-theme="dark"] [class*="page"] {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+/* Dark: all white/light backgrounds → card color */
+[data-theme="dark"] [class*="card"],
+[data-theme="dark"] [class*="Card"],
+[data-theme="dark"] [class*="panel"],
+[data-theme="dark"] [class*="Panel"],
+[data-theme="dark"] [class*="section"],
+[data-theme="dark"] [class*="Section"],
+[data-theme="dark"] [class*="statCard"],
+[data-theme="dark"] [class*="noteCard"],
+[data-theme="dark"] [class*="patientCard"],
+[data-theme="dark"] [class*="apptCard"],
+[data-theme="dark"] [class*="chartCard"],
+[data-theme="dark"] [class*="chartPanel"],
+[data-theme="dark"] [class*="detail"],
+[data-theme="dark"] [class*="container"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Dark: text colors */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] [class*="title"],
+[data-theme="dark"] [class*="Title"],
+[data-theme="dark"] [class*="statValue"],
+[data-theme="dark"] [class*="patientName"],
+[data-theme="dark"] [class*="userName"],
+[data-theme="dark"] [class*="sectionTitle"] {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] [class*="statLabel"],
+[data-theme="dark"] [class*="statSub"],
+[data-theme="dark"] [class*="label"],
+[data-theme="dark"] [class*="meta"],
+[data-theme="dark"] [class*="sub"],
+[data-theme="dark"] [class*="hint"],
+[data-theme="dark"] [class*="mrn"],
+[data-theme="dark"] [class*="userRole"] {
+  color: #64748b !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] td,
+[data-theme="dark"] li {
+  color: #cbd5e1;
+}
+
+/* Dark: table */
+[data-theme="dark"] th {
+  background-color: #0f172a !important;
+  color: #64748b !important;
+  border-color: #334155 !important;
+}
+[data-theme="dark"] td {
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+[data-theme="dark"] tr:hover td {
+  background-color: #162032 !important;
+}
+
+/* Dark: inputs */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #475569 !important;
+}
+
+/* Dark: buttons (non-primary) */
+[data-theme="dark"] [class*="pageBtn"],
+[data-theme="dark"] [class*="backBtn"],
+[data-theme="dark"] [class*="changePatientBtn"],
+[data-theme="dark"] [class*="tab"]:not([class*="active"]) {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+/* Dark: borders everywhere */
+[data-theme="dark"] [class*="header"],
+[data-theme="dark"] [class*="Header"],
+[data-theme="dark"] [class*="footer"],
+[data-theme="dark"] [class*="Footer"],
+[data-theme="dark"] [class*="panelHeader"],
+[data-theme="dark"] [class*="cardHeader"],
+[data-theme="dark"] [class*="sectionHeader"] {
+  background-color: #162032 !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Dark: list items / rows */
+[data-theme="dark"] [class*="sessionRow"],
+[data-theme="dark"] [class*="resultItem"],
+[data-theme="dark"] [class*="patientItem"],
+[data-theme="dark"] [class*="navItem"]:not([class*="active"]) {
+  color: #94a3b8 !important;
+}
+[data-theme="dark"] [class*="sessionRow"]:hover,
+[data-theme="dark"] [class*="patientItem"]:hover {
+  background-color: #162032 !important;
+}
+
+/* Dark: search / modal panels */
+[data-theme="dark"] [class*="overlay"] > [class*="panel"],
+[data-theme="dark"] [class*="modal"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Dark: badges — keep their accent colors, just adjust bg */
+[data-theme="dark"] [class*="badge"]:not([class*="badgeAlert"]):not([class*="overdueBadge"]) {
+  filter: brightness(0.85);
+}
+
+/* Dark: skeleton shimmer */
+[data-theme="dark"] [class*="bone"] {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%) !important;
+  background-size: 800px 100% !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  /* Smooth scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal scroll */
+body { overflow-x: hidden; }
+
+/* Responsive images */
+img { max-width: 100%; height: auto; display: block; }
+
+/* ── Scrollable table wrapper utility ─────────────────────────────────── */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Focus visible (keyboard + mobile accessibility) ─────────────────── */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ── Mobile-first global overrides (≤ 768px) ──────────────────────────── */
+@media (max-width: 768px) {
+  /* Page containers */
+  [class*="page"] {
+    padding: clamp(0.75rem, 3vw, 1.25rem) !important;
+    max-width: 100% !important;
+  }
+
+  /* Tables scroll horizontally instead of breaking layout */
+  [class*="tableWrap"],
+  [class*="table-wrap"],
+  [class*="tableWrapper"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Cards never exceed viewport */
+  [class*="card"],
+  [class*="Card"] {
+    max-width: 100% !important;
+  }
+
+  /* Two-column grids → single column */
+  [class*="twoCol"],
+  [class*="two-col"],
+  [class*="chartsGrid"],
+  [class*="chartGrid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stats grids → 2 per row */
+  [class*="statsRow"],
+  [class*="statsGrid"],
+  [class*="statGrid"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Modals → full screen bottom sheet */
+  [class*="modal"],
+  [class*="Modal"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    border-radius: 16px 16px 0 0 !important;
+    margin: 0 !important;
+  }
+
+  [class*="overlay"],
+  [class*="Overlay"] {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  /* Form rows → single column */
+  [class*="row"],
+  [class*="Row"],
+  [class*="dateRow"],
+  [class*="formRow"] {
+    grid-template-columns: 1fr !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Inputs full-width + prevent iOS zoom (font-size ≥ 16px) */
+  input, select, textarea {
+    width: 100%;
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  /* Hide desktop-only collapse button */
+  [class*="collapseBtn"] {
+    display: none !important;
+  }
+
+  /* Toolbar wraps on small screens */
+  [class*="toolbar"],
+  [class*="Toolbar"] {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ── Extra-small phones (≤ 480px) ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  [class*="statsRow"],
+  [class*="statsGrid"],
+  [class*="statGrid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [class*="tabs"],
+  [class*="Tabs"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GLOBAL ENHANCEMENT LAYER
+   Applied on top of module-level styles for consistent elevation & polish
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Card elevation system ────────────────────────────────────────────── */
+[class*="statCard"],
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="section"]:not([class*="sectionHeader"]):not([class*="sectionTitle"]) {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+[class*="statCard"]:hover,
+[class*="patientCard"]:hover,
+[class*="apptCard"]:hover,
+[class*="noteCard"]:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Primary button gradient ──────────────────────────────────────────── */
+[class*="primaryBtn"],
+[class*="startBtn"],
+[class*="importBtn"],
+[class*="saveBtn"],
+[class*="submitBtn"],
+[class*="criticalBtn"] {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.30);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s !important;
+}
+
+[class*="primaryBtn"]:hover:not(:disabled),
+[class*="startBtn"]:hover:not(:disabled),
+[class*="importBtn"]:hover:not(:disabled),
+[class*="saveBtn"]:hover:not(:disabled),
+[class*="submitBtn"]:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8) !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.40) !important;
+  transform: translateY(-1px);
+}
+
+/* ── Consistent page header pattern ──────────────────────────────────── */
+[class*="pageHeader"] {
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+/* ── Stat card left-border accent glow ───────────────────────────────── */
+[class*="statCard"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[class*="statCard"]::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.04;
+  transform: translate(30%, -30%);
+  pointer-events: none;
+}
+
+/* ── Section headers subtle background ───────────────────────────────── */
+[class*="sectionHeader"],
+[class*="cardHeader"],
+[class*="panelHeader"] {
+  background: var(--bg-subtle, #f9fafb);
+}
+
+/* ── Table row hover transition ──────────────────────────────────────── */
+[class*="table"] tbody tr {
+  transition: background 0.12s ease;
+}
+
+/* ── Focus ring polish ────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Smooth scrollbar ─────────────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border, #e5e7eb) transparent;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border, #e5e7eb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted, #9ca3af); }

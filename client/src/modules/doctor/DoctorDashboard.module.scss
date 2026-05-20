@@ -1,0 +1,329 @@
+@use '../../shared/styles/mixins' as *;
+
+.page {
+  @include responsive-padding;
+  max-width: 1100px;
+}
+
+/* ── Stats row ─────────────────────────────────────────────────────────── */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.statCard {
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  padding: clamp(0.875rem, 2vw, 1.25rem);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  &:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted, #6b7280);
+}
+
+.statValue {
+  display: block;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.statAlert { color: #d97706; }
+
+/* ── Quick actions ─────────────────────────────────────────────────────── */
+.quickActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.qaBtn {
+  @include touch-target;
+  @include tap-feedback;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary, #374151);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  &:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.12);
+  }
+}
+
+.qaKey {
+  font-size: 0.68rem;
+  background: var(--bg-subtle, #f3f4f6);
+  border: 1px solid var(--border, #d1d5db);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: monospace;
+  color: var(--text-muted, #6b7280);
+  margin-left: 2px;
+}
+
+/* ── Card ──────────────────────────────────────────────────────────────── */
+.card {
+  @include card;
+  margin-bottom: 1.5rem;
+}
+
+.cardHeader {
+  @include flex-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f3f4f6;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── Desktop table ─────────────────────────────────────────────────────── */
+.tableWrap {
+  @include table-scroll;
+
+  @include tablet { display: none; } // hidden on mobile — cards shown instead
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead tr {
+    background: #f9fafb;
+
+    th {
+      padding: 11px 20px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.1s;
+    &:last-child { border-bottom: none; }
+    &:hover { background: #f9fafb; }
+  }
+
+  td {
+    padding: 14px 20px;
+    font-size: 0.875rem;
+    color: #374151;
+    vertical-align: middle;
+  }
+}
+
+/* ── Mobile appointment cards (shown only on mobile) ──────────────────── */
+.mobileCards {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+
+  @include tablet { display: flex; }
+}
+
+.apptCard {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.apptCardRow {
+  @include flex-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.apptCardName {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.9375rem;
+}
+
+.apptCardMeta {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.apptCardActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+/* ── Appointment row (desktop) ─────────────────────────────────────────── */
+.apptRow .timeCell { white-space: nowrap; }
+
+.time {
+  display: block;
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.9375rem;
+}
+
+.dateHint {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.patientName { font-weight: 500; color: #111827; }
+.mrn {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.badgeInPerson     { background: #dbeafe; color: #1d4ed8; }
+.badgeTelemedicine { background: #ede9fe; color: #6d28d9; }
+.badgeFollowUp     { background: #d1fae5; color: #065f46; }
+.badgeEmergency    { background: #fee2e2; color: #991b1b; }
+.badgeDefault      { background: #f3f4f6; color: #374151; }
+.badgeInpatient    { background: #dcfce7; color: #15803d; }
+.badgeOutpatient   { background: #dbeafe; color: #1d4ed8; }
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.statusScheduled  { background: #f3f4f6; color: #374151; }
+.statusConfirmed  { background: #dbeafe; color: #1d4ed8; }
+.statusInProgress { background: #fef3c7; color: #92400e; }
+.statusCompleted  { background: #dcfce7; color: #15803d; }
+.statusCancelled  { background: #fee2e2; color: #991b1b; }
+.statusNoShow     { background: #fee2e2; color: #991b1b; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.startBtn {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(29,78,216,0.30);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  &:hover {
+    background: linear-gradient(135deg, #1e40af, #1d4ed8);
+    box-shadow: 0 4px 12px rgba(29,78,216,0.40);
+    transform: translateY(-1px);
+  }
+}
+
+.startBtnTele {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  box-shadow: 0 2px 6px rgba(124,58,237,0.30);
+  &:hover {
+    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    box-shadow: 0 4px 12px rgba(124,58,237,0.40);
+  }
+}
+
+.vitalsBtn {
+  @include touch-target;
+  @include tap-feedback;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 5px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover { background: #eff6ff; border-color: #1a56db; color: #1a56db; }
+}
+
+/* ── Skeleton ──────────────────────────────────────────────────────────── */
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: shimmer 1.4s ease-in-out infinite;
+  height: 14px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty / error ─────────────────────────────────────────────────────── */
+.emptyState, .errorState {
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+.errorState { color: #ef4444; }
